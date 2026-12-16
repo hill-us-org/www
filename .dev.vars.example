@@ -1,0 +1,7 @@
+# Local values for `wrangler pages dev`. Copy this file to `.dev.vars` (gitignored).
+# The Turnstile secret below is Cloudflare's always-pass test secret.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+RESEND_API_KEY=re_test_unused
+CONTACT_TO_EMAIL=recipient@example.com
+CONTACT_FROM_EMAIL=Website contact form <noreply@notify.hill.us.org>
+CONTACT_DRY_RUN=true

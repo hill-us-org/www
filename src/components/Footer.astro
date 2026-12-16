@@ -1,0 +1,13 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>© {year} {site.name}</p>
+  <ul class="footer-links">
+    <li><a href={site.x.href} rel="me">X ({site.x.handle})</a></li>
+    <li><a href={site.youtube.href} rel="me">YouTube ({site.youtube.name})</a></li>
+  </ul>
+</footer>

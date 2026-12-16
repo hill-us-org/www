@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { videos } from "../data/videos";
+
+const description =
+  "Long-form films about technology and civilization, and AI music videos featuring Claudia, from The Civilization Curve.";
+---
+
+<Base title="Films and music videos" description={description}>
+  <h1>Films and music videos</h1>
+  <p>
+    <a href={site.youtube.href}>The Civilization Curve</a> is a YouTube channel: long-form films about technology and civilization, plus AI music videos featuring Claudia.
+  </p>
+  <div class="note">
+    <p>
+      Claudia is an open AI popstar from <a href={site.claudia.href}>claudia.gallery</a>. {site.claudia.affiliation}
+    </p>
+  </div>
+  <p>Music videos featuring Claudia are AI-generated. Play loads that video from YouTube. Until then, the page does not contact YouTube.</p>
+  {
+    videos.map((video) => {
+      const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+      return (
+        <article class="work">
+          <h2>{video.title}</h2>
+          {video.aiGenerated && <p class="kind">AI-generated music video</p>}
+          <div class="frame">
+            <a href={watch} data-embed={video.youtubeId} data-title={video.title}>
+              <span class="play-icon" aria-hidden="true" />
+              <span>
+                Play <span class="visually-hidden">{video.title}</span>
+              </span>
+            </a>
+          </div>
+        </article>
+      );
+    })
+  }
+  <script is:inline src="/scripts/films.js" defer></script>
+</Base>

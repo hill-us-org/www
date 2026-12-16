@@ -1,0 +1,23 @@
+---
+import { pages, site } from "../data/site";
+import { pagePath } from "../lib/path";
+
+const path = pagePath(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <a class="brand" href="/">{site.name}</a>
+  <nav aria-label="Pages">
+    <ul class="nav">
+      {
+        pages.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

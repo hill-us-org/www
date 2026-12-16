@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import { description } from "../data/profile";
+import { site } from "../data/site";
+---
+
+<Base description={description}>
+  <h1>{site.name}</h1>
+  <p class="lede">{description}</p>
+  <h2>Links</h2>
+  <ul class="link-list">
+    <li>
+      <a href={site.x.href} rel="me">
+        <span class="link-kicker">{site.x.label}</span>
+        <span class="link-name">{site.x.handle}</span>
+      </a>
+    </li>
+    <li>
+      <a href={site.youtube.href} rel="me">
+        <span class="link-kicker">{site.youtube.label}</span>
+        <span class="link-name">{site.youtube.name}</span>
+      </a>
+    </li>
+  </ul>
+</Base>
