@@ -6,12 +6,14 @@ import { pagePath } from "../lib/path";
 
 interface Props {
   title?: string;
+  /** Full document title. Home uses this so the title is not `heading · Peter J. Hill`. */
+  documentTitle?: string;
   description: string;
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const { title, description, documentTitle, noindex = false } = Astro.props;
+const fullTitle = documentTitle ?? (title ? `${title} · ${site.name}` : site.name);
 const canonical = new URL(pagePath(Astro.url.pathname), site.url).href;
 const image = new URL("/og.png", Astro.site ?? site.url).href;
 ---
