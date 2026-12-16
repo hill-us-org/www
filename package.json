@@ -12,7 +12,8 @@
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "pages:dev": "wrangler pages dev dist --port 8788 --ip 127.0.0.1",
     "test": "node --experimental-strip-types --test test/*.ts",
-    "smoke": "bash scripts/smoke-contact.sh"
+    "smoke": "bash scripts/smoke-contact.sh",
+    "thumbs": "node scripts/thumbs.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"

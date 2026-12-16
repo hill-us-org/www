@@ -57,6 +57,11 @@ if curl -fsS "$BASE/films" | grep -q "<iframe"; then
   echo "films page embedded a frame before a click" >&2
   exit 1
 fi
+if curl -fsS "$BASE/films" | grep -E -q "i\\.ytimg\\.com|youtube-nocookie|img\\.youtube\\.com|googlevideo\\.com"; then
+  echo "films page references YouTube media before a click" >&2
+  exit 1
+fi
+curl -fsS "$BASE/films" | grep -q "/thumbs/j_5cdwIFM4U.webp"
 curl -fsS "$BASE/research" | grep -q "Citizen-science astronomy work, coming soon."
 curl -fsS "$BASE/research" | grep -q "No publications yet."
 curl -fsS "$BASE/contact" | grep -q "https://challenges.cloudflare.com/turnstile/v0/api.js"

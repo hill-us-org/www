@@ -26,6 +26,7 @@ Do not invent facts about Peter. Where copy is still missing, the page shows a T
 | `src/layouts/Base.astro` | Document head, header, footer |
 | `public/site.css` | All styling. The site is dark (`color-scheme: dark`). Stars are `public/stars.svg` and `public/glints.svg`. On wide screens they are dimmer behind the text column. A slow twinkle stops under `prefers-reduced-motion` |
 | `public/scripts/` | Contact-form and click-to-load video behavior. External files, so the Content Security Policy does not need inline scripts |
+| `public/thumbs/` | Film stills. Refresh with `npm run thumbs` (not part of the Cloudflare build) |
 | `public/_headers` | Security headers for static files |
 | `public/robots.txt` | Crawler rules and sitemap URL |
 | `functions/api/contact.ts` | Contact form endpoint |
