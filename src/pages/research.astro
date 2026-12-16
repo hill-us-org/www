@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import { publications } from "../data/publications";
+import { httpUrl } from "../lib/http-url";
+
+// Placeholder only. Add entries in src/data/publications.ts.
+// Do not invent a paper title, coauthor, year, or result.
+---
+
+<Base title="Research" description="Citizen-science astronomy work, coming soon.">
+  <h1>Research</h1>
+  <p>Citizen-science astronomy work, coming soon.</p>
+  <h2>Publications</h2>
+  {
+    publications.length === 0 ? (
+      <p>No publications yet.</p>
+    ) : (
+      <ol class="publications">
+        {publications.map((item) => {
+          const url = httpUrl(item.url);
+          const zenodo = httpUrl(item.zenodo);
+          const showZenodo = Boolean(zenodo && zenodo !== url);
+          return (
+            <li>
+              {url ? <a href={url}>{item.title}</a> : item.title}
+              <span class="pub-meta">
+                {" "}
+                {item.year}
+                {item.authors ? `. ${item.authors}` : ""}
+              </span>
+              {showZenodo && zenodo && (
+                <>
+                  {" "}
+                  <a href={zenodo}>Zenodo</a>
+                </>
+              )}
+              {item.note && <span class="pub-note"> {item.note}</span>}
+            </li>
+          );
+        })}
+      </ol>
+    )
+  }
+</Base>

@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+const ready = siteKey.length > 0;
+---
+
+<Base title="Contact" description="Send a message to Peter J. Hill.">
+  <h1>Contact</h1>
+  <p>Send a note with the form. A spam check runs, and the message is forwarded by email.</p>
+  {
+    ready ? (
+      <form class="form" method="post" action="/api/contact" accept-charset="UTF-8">
+        <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" />
+        <div class="hp" aria-hidden="true">
+          <label>
+            Company website
+            <input type="text" name="hp_field" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="label">Name <span class="req">Required</span></span>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" />
+        </label>
+        <label class="field">
+          <span class="label">Email <span class="req">Required</span></span>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span class="label">Message <span class="req">Required</span></span>
+          <textarea id="message" name="message" required minlength="10" maxlength="4000" />
+        </label>
+        <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-action="contact" />
+        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        <noscript>
+          <p>The spam check needs JavaScript. With it disabled, the form cannot send a message.</p>
+        </noscript>
+        <button type="submit">Send message</button>
+      </form>
+    ) : (
+      <p class="form-status" data-state="error" role="status">
+        The contact form is not available until the site owner finishes setting it up.
+      </p>
+    )
+  }
+  <script is:inline src="/scripts/contact.js" defer></script>
+</Base>

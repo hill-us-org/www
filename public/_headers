@@ -1,0 +1,19 @@
+# Security headers for static pages. Pages Functions set the same headers
+# in functions/_middleware.ts, because _headers is not applied to Function responses.
+# HSTS has no includeSubDomains and no preload: it applies only to the host
+# that sends it (www), and does not touch mail or mta-sts hosts.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=15552000
+  X-XSS-Protection: 0
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Keep the pages.dev hostnames out of search indexes. www.hill.us.org does not match.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
