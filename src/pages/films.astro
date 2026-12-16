@@ -19,13 +19,21 @@ const description =
   </div>
   <p>Music videos featuring Claudia are AI-generated. Play loads that video from YouTube. Until then, the page does not contact YouTube.</p>
   {
-    videos.map((video) => {
+    videos.map((video, index) => {
       const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
       return (
         <article class="work">
           <h2>{video.title}</h2>
           {video.aiGenerated && <p class="kind">AI-generated music video</p>}
           <div class="frame">
+            <img
+              src={`/thumbs/${video.youtubeId}.webp`}
+              alt={video.title}
+              width="1280"
+              height="720"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
             <a href={watch} data-embed={video.youtubeId} data-title={video.title}>
               <span class="play-icon" aria-hidden="true" />
               <span>
