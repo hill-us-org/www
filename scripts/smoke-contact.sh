@@ -45,6 +45,7 @@ fi
 curl -fsS "$BASE/" | grep -q "This site is built to house a few of my personal interests and creative outputs—with emphasis on space, AI, and the long-term future of mankind."
 curl -fsS "$BASE/" | grep -q "<h1>Singularity Sidebar</h1>"
 curl -fsS "$BASE/" | grep -q "<title>Singularity Sidebar</title>"
+curl -fsS "$BASE/" | grep -q 'class="brand"[^>]*>Peter J. Hill | <span class="brand-rest">Singularity Sidebar</span>'
 if curl -fsS "$BASE/" | grep -q "TODO"; then
   echo "home page still shows a TODO" >&2
   exit 1
