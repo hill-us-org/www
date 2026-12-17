@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Todo from "../components/Todo.astro";
 import { publications } from "../data/publications";
 import { httpUrl } from "../lib/http-url";
 
@@ -9,36 +10,37 @@ import { httpUrl } from "../lib/http-url";
 
 <Base title="Research" description="Citizen-science astronomy work, coming soon.">
   <h1>Research</h1>
-  <p>Citizen-science astronomy work, coming soon.</p>
-  <h2>Publications</h2>
   {
     publications.length === 0 ? (
-      <p>No publications yet.</p>
+      <Todo label="Status">Citizen-science astronomy work, coming soon.</Todo>
     ) : (
-      <ol class="publications">
-        {publications.map((item) => {
-          const url = httpUrl(item.url);
-          const zenodo = httpUrl(item.zenodo);
-          const showZenodo = Boolean(zenodo && zenodo !== url);
-          return (
-            <li>
-              {url ? <a href={url}>{item.title}</a> : item.title}
-              <span class="pub-meta">
-                {" "}
-                {item.year}
-                {item.authors ? `. ${item.authors}` : ""}
-              </span>
-              {showZenodo && zenodo && (
-                <>
+      <>
+        <h2>Publications</h2>
+        <ol class="publications">
+          {publications.map((item) => {
+            const url = httpUrl(item.url);
+            const zenodo = httpUrl(item.zenodo);
+            const showZenodo = Boolean(zenodo && zenodo !== url);
+            return (
+              <li>
+                {url ? <a href={url}>{item.title}</a> : item.title}
+                <span class="pub-meta">
                   {" "}
-                  <a href={zenodo}>Zenodo</a>
-                </>
-              )}
-              {item.note && <span class="pub-note"> {item.note}</span>}
-            </li>
-          );
-        })}
-      </ol>
+                  {item.year}
+                  {item.authors ? `. ${item.authors}` : ""}
+                </span>
+                {showZenodo && zenodo && (
+                  <>
+                    {" "}
+                    <a href={zenodo}>Zenodo</a>
+                  </>
+                )}
+                {item.note && <span class="pub-note"> {item.note}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </>
     )
   }
 </Base>

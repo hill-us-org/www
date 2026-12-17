@@ -24,8 +24,13 @@ for (const id of ids) {
   const input = await downloadStill(id);
   const webp = await encodeWebp(input);
   writeFileSync(join(outDir, `${id}.webp`), webp);
+  const small = await sharp(webp)
+    .resize({ width: 640, height: 360, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 72, effort: 5 })
+    .toBuffer();
+  writeFileSync(join(outDir, `${id}-640.webp`), small);
   const meta = await sharp(webp).metadata();
-  console.log(`${id}.webp ${meta.width}x${meta.height} ${webp.length} bytes`);
+  console.log(`${id}.webp ${meta.width}x${meta.height} ${webp.length} bytes; 640 ${small.length} bytes`);
 }
 
 async function downloadStill(id) {

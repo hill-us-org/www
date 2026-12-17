@@ -10,9 +10,11 @@ interface Props {
   documentTitle?: string;
   description: string;
   noindex?: boolean;
+  /** Wider measure for pages with a media grid. */
+  wide?: boolean;
 }
 
-const { title, description, documentTitle, noindex = false } = Astro.props;
+const { title, description, documentTitle, noindex = false, wide = false } = Astro.props;
 const fullTitle = documentTitle ?? (title ? `${title} · ${site.name}` : site.name);
 const canonical = new URL(pagePath(Astro.url.pathname), site.url).href;
 const image = new URL("/og.png", Astro.site ?? site.url).href;
@@ -53,10 +55,10 @@ const image = new URL("/og.png", Astro.site ?? site.url).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/site.css" />
   </head>
-  <body>
+  <body class={wide ? "wide-page" : undefined}>
     <a class="skip" href="#content">Skip to content</a>
     <div class="rule" aria-hidden="true"></div>
-    <div class="wrap">
+    <div class:list={["wrap", { wide }]}>
       <Header />
       <main id="content" tabindex="-1" class={title ? "page" : undefined}>
         <slot />

@@ -1,12 +1,18 @@
 ---
-import { pages, site } from "../data/site";
+import Mark from "./Mark.astro";
+import { pages } from "../data/site";
 import { pagePath } from "../lib/path";
 
 const path = pagePath(Astro.url.pathname);
 ---
 
 <header class="site-header">
-  <a class="brand" href="/">Peter J. Hill | <span class="brand-rest">Singularity Sidebar</span></a>
+  <a class="brand" href="/">
+    <Mark />
+    <span class="brand-text">
+      <span class="brand-lead">Peter J. Hill <span class="brand-sep" aria-hidden="true">|</span>{" "}</span><span class="brand-rest">Singularity Sidebar</span>
+    </span>
+  </a>
   <nav aria-label="Pages">
     <ul class="nav">
       {

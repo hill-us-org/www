@@ -1,41 +1,47 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
-import { videos } from "../data/videos";
+import { thumbSrc, thumbSrcSet, videos, type Video } from "../data/videos";
 
 const description =
   "Long-form films about technology and civilization, and AI music videos featuring Claudia, from The Civilization Curve.";
+
+const films = videos.filter((video) => video.group === "film");
+const music = videos.filter((video) => video.group === "music");
+
+function sizesFor(video: Video): string {
+  return video.group === "music"
+    ? "(min-width: 40rem) 28rem, calc(100vw - 2.5rem)"
+    : "(min-width: 62.5rem) 960px, calc(100vw - 2.5rem)";
+}
 ---
 
-<Base title="Films and music videos" description={description}>
+<Base title="Films and music videos" description={description} wide>
   <h1>Films and music videos</h1>
   <p>
-    <a href={site.youtube.href}>The Civilization Curve</a> is a YouTube channel: long-form films about technology and civilization, plus AI music videos featuring Claudia.
+    <a href={site.youtube.href}>The Civilization Curve</a> is a YouTube channel of long-form films about technology and civilization, and of AI music videos. Play loads a video from YouTube. Until then, this page does not contact YouTube.
   </p>
-  <div class="note">
-    <p>
-      Claudia is an open AI popstar from <a href={site.claudia.href}>claudia.gallery</a>. {site.claudia.affiliation}
-    </p>
-  </div>
-  <p>Music videos featuring Claudia are AI-generated. Play loads that video from YouTube. Until then, the page does not contact YouTube.</p>
   {
-    videos.map((video, index) => {
+    films.map((video, index) => {
       const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
       return (
         <article class="work">
           <h2>{video.title}</h2>
-          {video.aiGenerated && <p class="kind">AI-generated music video</p>}
+          <p class="badge">Long-form</p>
           <div class="frame">
             <img
-              src={`/thumbs/${video.youtubeId}.webp`}
-              alt={video.title}
+              src={thumbSrc(video.youtubeId)}
+              srcset={thumbSrcSet(video.youtubeId)}
+              sizes={sizesFor(video)}
+              alt=""
               width="1280"
               height="720"
               loading={index === 0 ? "eager" : "lazy"}
               decoding="async"
+              fetchpriority={index === 0 ? "high" : undefined}
             />
             <a href={watch} data-embed={video.youtubeId} data-title={video.title}>
-              <span class="play-icon" aria-hidden="true" />
+              <span class="play" aria-hidden="true"><span class="play-icon" /></span>
               <span>
                 Play <span class="visually-hidden">{video.title}</span>
               </span>
@@ -45,5 +51,42 @@ const description =
       );
     })
   }
+  <h2>Music videos</h2>
+  <div class="note">
+    <p>
+      Claudia is an open AI popstar from <a href={site.claudia.href}>claudia.gallery</a>. {site.claudia.affiliation}
+    </p>
+  </div>
+  <div class="music-grid">
+    {
+      music.map((video) => {
+        const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+        return (
+          <article class="work">
+            <h3>{video.title}</h3>
+            {video.aiGenerated && <p class="badge badge-ai">AI-generated</p>}
+            <div class="frame">
+              <img
+                src={thumbSrc(video.youtubeId)}
+                srcset={thumbSrcSet(video.youtubeId)}
+                sizes={sizesFor(video)}
+                alt=""
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <a href={watch} data-embed={video.youtubeId} data-title={video.title}>
+                <span class="play" aria-hidden="true"><span class="play-icon" /></span>
+                <span>
+                  Play <span class="visually-hidden">{video.title}</span>
+                </span>
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
   <script is:inline src="/scripts/films.js" defer></script>
 </Base>

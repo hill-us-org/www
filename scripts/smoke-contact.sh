@@ -28,7 +28,7 @@ expect() {
   fi
 }
 
-for path in / /films /research /contact /robots.txt /sitemap.xml /favicon.svg /site.css /og.png /favicon-32.png; do
+for path in / /films /research /contact /robots.txt /sitemap.xml /favicon.svg /site.css /og.png /favicon-32.png /thumbs/MpEOvChzfmg-640.webp /scripts/films.js; do
   status="$(curl -sS -o /dev/null -w "%{http_code}" "$BASE$path")"
   if [[ "$status" != "200" ]]; then
     echo "$path returned $status" >&2
@@ -42,32 +42,78 @@ if [[ "$status" != "404" ]]; then
   exit 1
 fi
 
-curl -fsS "$BASE/" | grep -q "This site is built to house a few of my personal interests and creative outputs—with emphasis on space, AI, and the long-term future of mankind."
-curl -fsS "$BASE/" | grep -q "<h1>Singularity Sidebar</h1>"
-curl -fsS "$BASE/" | grep -q "<title>Singularity Sidebar</title>"
-curl -fsS "$BASE/" | grep -q 'class="brand"[^>]*>Peter J. Hill | <span class="brand-rest">Singularity Sidebar</span>'
-if curl -fsS "$BASE/" | grep -q "TODO"; then
+home="$(curl -fsS "$BASE/")"
+grep -q "This site is built to house a few of my personal interests and creative outputs—with emphasis on space, AI, and the long-term future of mankind." <<<"$home"
+grep -q "<h1>Singularity Sidebar</h1>" <<<"$home"
+grep -q "<title>Singularity Sidebar</title>" <<<"$home"
+grep -q 'class="brand"' <<<"$home"
+grep -q 'brand-lead">Peter J. Hill <span class="brand-sep" aria-hidden="true">|</span>' <<<"$home"
+grep -q 'class="brand-rest">Singularity Sidebar</span>' <<<"$home"
+grep -q ">Interests</h2>" <<<"$home"
+grep -q "Space exploration and the space economy" <<<"$home"
+grep -q "AI and superintelligence" <<<"$home"
+grep -q "Hard science fiction" <<<"$home"
+grep -q "Information security and technology risk" <<<"$home"
+grep -q "Linux and open source" <<<"$home"
+grep -q "Finance and economics" <<<"$home"
+grep -q "Classical music" <<<"$home"
+grep -q ">Health<" <<<"$home"
+grep -q ">On this site</h2>" <<<"$home"
+grep -q 'href="/films"' <<<"$home"
+grep -q 'href="/research"' <<<"$home"
+grep -q ">Elsewhere</h2>" <<<"$home"
+grep -q "The Cost Curve That Changes Everything" <<<"$home"
+grep -q "/thumbs/MpEOvChzfmg.webp" <<<"$home"
+grep -q "/thumbs/MpEOvChzfmg-640.webp 640w" <<<"$home"
+if grep -q "<h2>Links</h2>" <<<"$home"; then
+  echo "home page still uses the Links heading" >&2
+  exit 1
+fi
+if grep -q "TODO" <<<"$home"; then
   echo "home page still shows a TODO" >&2
   exit 1
 fi
-curl -fsS "$BASE/" | grep -q "https://x.com/peterjhill"
-curl -fsS "$BASE/" | grep -q "The Civilization Curve"
-curl -fsS "$BASE/films" | grep -q "Not affiliated with Anthropic."
-curl -fsS "$BASE/films" | grep -q "AI-generated music video"
-curl -fsS "$BASE/films" | grep -q "Humans In the Loop (featuring Claudia)"
-curl -fsS "$BASE/films" | grep -q "The Cost Curve That Changes Everything"
-if curl -fsS "$BASE/films" | grep -q "<iframe"; then
-  echo "films page embedded a frame before a click" >&2
-  exit 1
-fi
-if curl -fsS "$BASE/films" | grep -E -q "i\\.ytimg\\.com|youtube-nocookie|img\\.youtube\\.com|googlevideo\\.com"; then
+grep -q "https://x.com/peterjhill" <<<"$home"
+grep -q "The Civilization Curve" <<<"$home"
+films="$(curl -fsS "$BASE/films")"
+grep -q "Not affiliated with Anthropic." <<<"$films"
+grep -q ">AI-generated<" <<<"$films"
+grep -q "Humans In the Loop (featuring Claudia)" <<<"$films"
+grep -q "The Cost Curve That Changes Everything" <<<"$films"
+grep -q 'alt=""' <<<"$films"
+grep -q "/thumbs/j_5cdwIFM4U-640.webp 640w" <<<"$films"
+grep -q ">Music videos</h2>" <<<"$films"
+if grep -E -q "i\\.ytimg\\.com|youtube-nocookie|img\\.youtube\\.com|googlevideo\\.com" <<<"$films"; then
   echo "films page references YouTube media before a click" >&2
   exit 1
 fi
-curl -fsS "$BASE/films" | grep -q "/thumbs/j_5cdwIFM4U.webp"
-curl -fsS "$BASE/research" | grep -q "Citizen-science astronomy work, coming soon."
-curl -fsS "$BASE/research" | grep -q "No publications yet."
-curl -fsS "$BASE/contact" | grep -q "https://challenges.cloudflare.com/turnstile/v0/api.js"
+grep -q "/thumbs/j_5cdwIFM4U.webp" <<<"$films"
+if grep -q "<iframe" <<<"$films"; then
+  echo "films page embedded a frame before a click" >&2
+  exit 1
+fi
+player="$(curl -fsS "$BASE/scripts/films.js")"
+grep -q "autoplay=1" <<<"$player"
+grep -q "frame.focus" <<<"$player"
+grep -q "youtube-nocookie.com/embed/" <<<"$player"
+research="$(curl -fsS "$BASE/research")"
+grep -q "Citizen-science astronomy work, coming soon." <<<"$research"
+grep -q 'class="todo"' <<<"$research"
+if grep -q "Publications" <<<"$research"; then
+  echo "research page shows Publications with no entries" >&2
+  exit 1
+fi
+if grep -q "No publications yet." <<<"$research"; then
+  echo "research page still uses the plain empty line" >&2
+  exit 1
+fi
+contact="$(curl -fsS "$BASE/contact")"
+grep -q "https://challenges.cloudflare.com/turnstile/v0/api.js" <<<"$contact"
+grep -q "All fields are required." <<<"$contact"
+if grep -q ">Required<" <<<"$contact"; then
+  echo "contact form still repeats Required on each label" >&2
+  exit 1
+fi
 curl -fsS "$BASE/sitemap.xml" | grep -q "https://www.hill.us.org/films"
 curl -fsS "$BASE/robots.txt" | grep -q "Sitemap: https://www.hill.us.org/sitemap.xml"
 

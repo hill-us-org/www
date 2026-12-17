@@ -12,6 +12,7 @@ const ready = siteKey.length > 0;
     ready ? (
       <form class="form" method="post" action="/api/contact" accept-charset="UTF-8">
         <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" />
+        <p class="req-note">All fields are required.</p>
         <div class="hp" aria-hidden="true">
           <label>
             Company website
@@ -19,15 +20,15 @@ const ready = siteKey.length > 0;
           </label>
         </div>
         <label class="field">
-          <span class="label">Name <span class="req">Required</span></span>
+          <span class="label">Name</span>
           <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" />
         </label>
         <label class="field">
-          <span class="label">Email <span class="req">Required</span></span>
+          <span class="label">Email</span>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false" />
         </label>
         <label class="field">
-          <span class="label">Message <span class="req">Required</span></span>
+          <span class="label">Message</span>
           <textarea id="message" name="message" required minlength="10" maxlength="4000" />
         </label>
         <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-action="contact" />
