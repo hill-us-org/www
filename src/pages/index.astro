@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import { description } from "../data/profile";
+import { description, heading } from "../data/profile";
 import { site } from "../data/site";
 ---
 
-<Base description={description}>
-  <h1>{site.name}</h1>
+<Base description={description} documentTitle={heading}>
+  <h1>{heading}</h1>
   <p class="lede">{description}</p>
   <h2>Links</h2>
   <ul class="link-list">

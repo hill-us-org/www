@@ -42,7 +42,9 @@ if [[ "$status" != "404" ]]; then
   exit 1
 fi
 
-curl -fsS "$BASE/" | grep -q "This site is built to house a few of my personal interests and creative outputs."
+curl -fsS "$BASE/" | grep -q "This site is built to house a few of my personal interests and creative outputs—with emphasis on space, AI, and the long-term future of mankind."
+curl -fsS "$BASE/" | grep -q "<h1>Singularity Sidebar</h1>"
+curl -fsS "$BASE/" | grep -q "<title>Singularity Sidebar</title>"
 if curl -fsS "$BASE/" | grep -q "TODO"; then
   echo "home page still shows a TODO" >&2
   exit 1
