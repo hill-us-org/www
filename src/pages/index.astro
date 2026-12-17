@@ -1,13 +1,61 @@
 ---
 import Base from "../layouts/Base.astro";
-import { description, heading } from "../data/profile";
+import { description, heading, interests, interestsLead, routes } from "../data/profile";
 import { site } from "../data/site";
+import { thumbSrc, thumbSrcSet, videos } from "../data/videos";
+
+const featured = videos.find((video) => video.group === "film");
 ---
 
 <Base description={description} documentTitle={heading}>
   <h1>{heading}</h1>
   <p class="lede">{description}</p>
-  <h2>Links</h2>
+  {
+    featured && (
+      <section class="feature" aria-labelledby="featured-title">
+        <p class="kicker">Featured film</p>
+        <a class="feature-card" href="/films">
+          <img
+            src={thumbSrc(featured.youtubeId)}
+            srcset={thumbSrcSet(featured.youtubeId)}
+            sizes="(min-width: 44.5rem) 640px, calc(100vw - 2.5rem)"
+            alt=""
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <span class="feature-body">
+            <h2 id="featured-title">{featured.title}</h2>
+          </span>
+        </a>
+      </section>
+    )
+  }
+  <section aria-labelledby="interests-heading">
+    <h2 id="interests-heading">Interests</h2>
+    <p>{interestsLead}</p>
+    <ul class="interests">
+      {interests.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+  <section aria-labelledby="routes-heading">
+    <h2 id="routes-heading">On this site</h2>
+    <ul class="link-list">
+      {
+        routes.map((item) => (
+          <li>
+            <a class="stack" href={item.href}>
+              <span class="link-name">{item.label}</span>
+              <span class="route-note">{item.note}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <h2>Elsewhere</h2>
   <ul class="link-list">
     <li>
       <a href={site.x.href} rel="me">

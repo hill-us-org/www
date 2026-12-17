@@ -15,6 +15,7 @@ import {
 import { CONTENT_SECURITY_POLICY, HSTS, applySecurityHeaders } from "../functions/lib/security.ts";
 import { httpUrl } from "../src/lib/http-url.ts";
 import { pagePath } from "../src/lib/path.ts";
+import { description, heading, interests } from "../src/data/profile.ts";
 import { videos } from "../src/data/videos.ts";
 
 const valid = {
@@ -214,6 +215,39 @@ describe("content", () => {
     assert.equal(httpUrl(undefined), undefined);
   });
 
+  it("keeps the home heading, description, and interest list", () => {
+    assert.equal(heading, "Singularity Sidebar");
+    assert.equal(
+      description,
+      "This site is built to house a few of my personal interests and creative outputs—with emphasis on space, AI, and the long-term future of mankind.",
+    );
+    assert.deepEqual(interests, [
+      "Space exploration and the space economy",
+      "AI and superintelligence",
+      "Hard science fiction",
+      "Information security and technology risk",
+      "Linux and open source",
+      "Finance and economics",
+      "Classical music",
+      "Health",
+    ]);
+  });
+
+  it("starts the film embed on the first click and moves focus to it", () => {
+    const player = readFileSync(new URL("../public/scripts/films.js", import.meta.url), "utf8");
+    assert.match(player, /autoplay=1/);
+    assert.match(player, /frame\.focus\(\)/);
+    assert.match(player, /youtube-nocookie\.com\/embed\//);
+  });
+
+  it("gives form borders enough contrast and drops the fixed page background", () => {
+    const css = readFileSync(new URL("../public/site.css", import.meta.url), "utf8");
+    assert.match(css, /--line-strong:\s*#647c9c/);
+    assert.match(css, /--warm:\s*#c6a36a/);
+    assert.equal(css.includes("background-attachment"), false);
+    assert.ok(contrast(hex("#647c9c"), hex("#0c1220")) >= 3);
+  });
+
   it("does not put an email address in the site source", () => {
     const roots = ["src", "public", "functions"];
     const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
@@ -222,6 +256,21 @@ describe("content", () => {
     assert.deepEqual(hits, []);
   });
 });
+
+function hex(value: string): [number, number, number] {
+  return [parseInt(value.slice(1, 3), 16), parseInt(value.slice(3, 5), 16), parseInt(value.slice(5, 7), 16)];
+}
+
+function contrast(a: [number, number, number], b: [number, number, number]): number {
+  const channel = (c: number) => {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = (rgb: [number, number, number]) => 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+  const hi = Math.max(lum(a), lum(b));
+  const lo = Math.min(lum(a), lum(b));
+  return (hi + 0.05) / (lo + 0.05);
+}
 
 function walk(dir: string, hits: string[], email: RegExp): void {
   for (const name of readdirSync(dir)) {
