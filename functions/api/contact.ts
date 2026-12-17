@@ -258,7 +258,7 @@ function resultPage(title: string, message: string, ok: boolean): string {
 <body>
   <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <header class="site-header"><a class="brand" href="/">Peter J. Hill</a></header>
+    <header class="site-header"><a class="brand" href="/">Peter J. Hill | <span class="brand-rest">Singularity Sidebar</span></a></header>
     <main id="content" class="page">
       <h1>${safeTitle}</h1>
       <p class="form-status" data-state="${state}" role="${ok ? "status" : "alert"}">${safeMessage}</p>

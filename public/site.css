@@ -150,6 +150,18 @@ main {
   color: var(--ink);
   text-decoration: none;
   font-size: 1.05rem;
+  max-width: 100%;
+  line-height: 1.35;
+}
+
+.brand-rest {
+  white-space: nowrap;
+}
+
+@media (max-width: 24rem) {
+  .brand {
+    font-size: 0.95rem;
+  }
 }
 
 .nav {
