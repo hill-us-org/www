@@ -1,3 +1,4 @@
+import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -6,5 +7,8 @@ export default defineConfig({
   trailingSlash: "never",
   build: {
     format: "file",
+  },
+  markdown: {
+    processor: satteri({ features: { smartPunctuation: false } }),
   },
 });

@@ -18,7 +18,10 @@ const path = pagePath(Astro.url.pathname);
       {
         pages.map((item) => (
           <li>
-            <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+            <a
+              href={item.href}
+              aria-current={path === item.href || (item.href !== "/" && path.startsWith(`${item.href}/`)) ? "page" : undefined}
+            >
               {item.label}
             </a>
           </li>

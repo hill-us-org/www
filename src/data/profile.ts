@@ -23,6 +23,11 @@ export const interests = [
 /** Routes shown under “On this site”. */
 export const routes = [
   {
+    href: "/writing",
+    label: "Writing",
+    note: "Essays on AI governance and technology risk",
+  },
+  {
     href: "/films",
     label: "Films",
     note: "Long-form films and AI music videos",

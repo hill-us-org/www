@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { essays } from "../data/writing";
+---
+
+<Base title="Writing" description="Essays by Peter J. Hill on AI governance and technology risk.">
+  <h1>Writing</h1>
+  <p>Essays on AI governance and technology risk.</p>
+  <ul class="essay-list">
+    {
+      essays.map((essay) => (
+        <li>
+          <p class="kicker">
+            <time datetime={essay.date}>{essay.date}</time>
+          </p>
+          <h2>
+            <a href={essay.href}>{essay.title}</a>
+          </h2>
+          <p>{essay.subtitle}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

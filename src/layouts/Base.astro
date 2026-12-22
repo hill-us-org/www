@@ -12,9 +12,13 @@ interface Props {
   noindex?: boolean;
   /** Wider measure for pages with a media grid. */
   wide?: boolean;
+  /** Open Graph type. Essays use article. */
+  ogType?: "website" | "article";
+  /** ISO date for article:published_time. */
+  published?: string;
 }
 
-const { title, description, documentTitle, noindex = false, wide = false } = Astro.props;
+const { title, description, documentTitle, noindex = false, wide = false, ogType = "website", published } = Astro.props;
 const fullTitle = documentTitle ?? (title ? `${title} · ${site.name}` : site.name);
 const canonical = new URL(pagePath(Astro.url.pathname), site.url).href;
 const image = new URL("/og.png", Astro.site ?? site.url).href;
@@ -39,7 +43,9 @@ const image = new URL("/og.png", Astro.site ?? site.url).href;
     <meta name="theme-color" content="#070b14" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogType === "article" && published && <meta property="article:published_time" content={published} />}
+    {ogType === "article" && <meta property="article:author" content={site.name} />}
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={image} />

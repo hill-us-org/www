@@ -28,7 +28,7 @@ expect() {
   fi
 }
 
-for path in / /films /research /contact /robots.txt /sitemap.xml /favicon.svg /site.css /og.png /favicon-32.png /thumbs/MpEOvChzfmg-640.webp /scripts/films.js; do
+for path in / /writing /writing/control-debt-2027 /films /research /contact /robots.txt /sitemap.xml /favicon.svg /site.css /og.png /favicon-32.png /thumbs/MpEOvChzfmg-640.webp /scripts/films.js; do
   status="$(curl -sS -o /dev/null -w "%{http_code}" "$BASE$path")"
   if [[ "$status" != "200" ]]; then
     echo "$path returned $status" >&2
@@ -59,6 +59,7 @@ grep -q "Finance and economics" <<<"$home"
 grep -q "Classical music" <<<"$home"
 grep -q ">Health<" <<<"$home"
 grep -q ">On this site</h2>" <<<"$home"
+grep -q 'href="/writing"' <<<"$home"
 grep -q 'href="/films"' <<<"$home"
 grep -q 'href="/research"' <<<"$home"
 grep -q ">Elsewhere</h2>" <<<"$home"
@@ -114,6 +115,35 @@ if grep -q ">Required<" <<<"$contact"; then
   echo "contact form still repeats Required on each label" >&2
   exit 1
 fi
+writing="$(curl -fsS "$BASE/writing")"
+grep -q "<h1>Writing</h1>" <<<"$writing"
+grep -q "10 Control Failures Every Company Hits When Moving From Chatbots to Agent Teams" <<<"$writing"
+grep -q "Control Debt 2027: what happens when controls built for chatbots meet AI agent teams" <<<"$writing"
+grep -q "2027-01-05" <<<"$writing"
+grep -q 'href="/writing/control-debt-2027"' <<<"$writing"
+essay="$(curl -fsS "$BASE/writing/control-debt-2027")"
+grep -q "10 Control Failures Every Company Hits When Moving From Chatbots to Agent Teams" <<<"$essay"
+grep -q "Disclaimer — opinions my own." <<<"$essay"
+grep -q "Fiction notice." <<<"$essay"
+grep -q "Meridian Logistics &amp; Cold-Chain Systems is fictional." <<<"$essay"
+grep -q 'href="/contact"' <<<"$essay"
+grep -q "Opinions my own." <<<"$essay"
+grep -q 'property="og:type" content="article"' <<<"$essay"
+grep -q 'href="/writing"' <<<"$essay"
+grep -q "<table" <<<"$essay"
+slash="$(curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE/writing/control-debt-2027/")"
+case "$slash" in
+  "200 "*) ;;
+  301*|302*|307*|308*)
+    curl -fsS -o /dev/null "$BASE/writing/control-debt-2027/"
+    ;;
+  *)
+    echo "trailing slash essay URL returned $slash" >&2
+    exit 1
+    ;;
+esac
+curl -fsS "$BASE/sitemap.xml" | grep -q "https://www.hill.us.org/writing<"
+curl -fsS "$BASE/sitemap.xml" | grep -q "https://www.hill.us.org/writing/control-debt-2027<"
 curl -fsS "$BASE/sitemap.xml" | grep -q "https://www.hill.us.org/films"
 curl -fsS "$BASE/robots.txt" | grep -q "Sitemap: https://www.hill.us.org/sitemap.xml"
 

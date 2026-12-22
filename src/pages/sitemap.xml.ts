@@ -1,10 +1,12 @@
 import type { APIRoute } from "astro";
 import { pages, site } from "../data/site";
+import { essays } from "../data/writing";
 
 export const GET: APIRoute = () => {
-  const urls = pages
-    .map((page) => {
-      const loc = page.href === "/" ? `${site.url}/` : `${site.url}${page.href}`;
+  const paths = [...pages.map((page) => page.href), ...essays.map((essay) => essay.href)];
+  const urls = paths
+    .map((path) => {
+      const loc = path === "/" ? `${site.url}/` : `${site.url}${path}`;
       return `  <url><loc>${loc}</loc></url>`;
     })
     .join("\n");
