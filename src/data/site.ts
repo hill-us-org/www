@@ -19,6 +19,7 @@ export const site = {
 
 export const pages = [
   { href: "/", label: "Home" },
+  { href: "/writing", label: "Writing" },
   { href: "/films", label: "Films" },
   { href: "/research", label: "Research" },
   { href: "/contact", label: "Contact" },

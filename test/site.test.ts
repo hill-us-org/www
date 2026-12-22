@@ -280,7 +280,7 @@ function walk(dir: string, hits: string[], email: RegExp): void {
       walk(path, hits, email);
       continue;
     }
-    if (!/\.(astro|css|html|js|json|jsonc|mjs|svg|ts|txt)$/.test(name) && name !== "_headers") continue;
+    if (!/\.(astro|css|html|js|json|jsonc|md|mjs|svg|ts|txt)$/.test(name) && name !== "_headers") continue;
     const text = readFileSync(path, "utf8");
     if (email.test(text)) hits.push(path);
   }

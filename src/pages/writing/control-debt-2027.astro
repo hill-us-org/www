@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import { essays } from "../../data/writing";
+import Essay from "../../writing/control-debt-2027.md";
+
+const essay = essays.find((item) => item.slug === "control-debt-2027");
+if (!essay) throw new Error("Missing essay metadata for control-debt-2027");
+---
+
+<Base title={essay.title} description={essay.subtitle} ogType="article" published={essay.date}>
+  <p class="back-link"><a href="/writing">Writing</a></p>
+  <article class="essay">
+    <Essay />
+  </article>
+</Base>
